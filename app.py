@@ -3,7 +3,7 @@ import pandas as pd
 import joblib
 
 # Load trained model
-model = joblib.load("salary_prediction_rf.pkl")
+model = joblib.load("salary_prediction_model.pkl")
 
 st.title("Salary Prediction App")
 st.write("Fill in the details below")
@@ -42,4 +42,5 @@ input_data = pd.DataFrame([[
 
 if st.button("Predict Salary"):
     prediction = model.predict(input_data)
+
     st.success(f"Predicted Salary: ${prediction[0]:,.2f}")
